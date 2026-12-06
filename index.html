@@ -53,62 +53,109 @@
       background: var(--mint-light);
       color: var(--mint-dark);
       font-weight: 600;
-      padding: 0.35rem 0.85rem;
+      padding: 0.35rem 0.9rem;
       border-radius: 2rem;
-      font-size: 0.9rem;
+      font-size: 0.92rem;
       display: inline-flex;
       align-items: center;
       gap: 0.4rem;
     }
 
-    /* Multi-select Pills for Comorbidities */
-    .comorbid-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
-      gap: 0.5rem;
-    }
-
-    .comorbid-check {
+    /* Touch-friendly Pill Buttons (Radio & Checkbox) */
+    .pill-check {
       display: none;
     }
 
-    .comorbid-label {
+    .pill-label {
       display: flex;
       align-items: center;
       justify-content: center;
       gap: 0.35rem;
-      padding: 0.55rem 0.5rem;
+      padding: 0.65rem 0.75rem;
+      min-height: 46px;
       background: #ffffff;
       border: 1.5px solid #cbd5e1;
-      border-radius: 0.75rem;
-      font-size: 0.86rem;
+      border-radius: 0.85rem;
+      font-size: 0.88rem;
       font-weight: 500;
       cursor: pointer;
-      transition: all 0.2s ease;
+      transition: all 0.18s ease;
       text-align: center;
       user-select: none;
     }
 
-    .comorbid-check:checked + .comorbid-label {
+    .pill-label:hover {
+      border-color: var(--mint-primary);
+      background: #f8fafc;
+    }
+
+    .pill-check:checked + .pill-label {
       background: var(--mint-bg);
       border-color: var(--mint-primary);
       color: var(--mint-dark);
       font-weight: 600;
-      box-shadow: 0 2px 8px rgba(16, 185, 129, 0.18);
+      box-shadow: 0 2px 8px rgba(16, 185, 129, 0.2);
+    }
+
+    .pill-check.danger-pill:checked + .pill-label {
+      background: #fef2f2;
+      border-color: #ef4444;
+      color: #b91c1c;
+      box-shadow: 0 2px 8px rgba(239, 68, 68, 0.18);
+    }
+
+    .comorbid-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(125px, 1fr));
+      gap: 0.55rem;
+    }
+
+    /* UFR Live Metric Cards */
+    .ufr-metric-card {
+      background: #f8fafc;
+      border: 1.5px solid #e2e8f0;
+      border-radius: 1rem;
+      padding: 0.8rem 1rem;
+      transition: all 0.25s ease;
+    }
+
+    .ufr-metric-card.safe {
+      background: #ecfdf5;
+      border-color: #6ee7b7;
+      color: #065f46;
+    }
+
+    .ufr-metric-card.warn {
+      background: #fffbeb;
+      border-color: #fcd34d;
+      color: #92400e;
+    }
+
+    .ufr-metric-card.high {
+      background: #fef2f2;
+      border-color: #fca5a5;
+      color: #991b1b;
     }
 
     /* Critical Toggle Switches */
     .risk-item {
       background: #ffffff;
-      border: 1px solid #e2e8f0;
+      border: 1.5px solid #e2e8f0;
       border-radius: 0.9rem;
-      padding: 0.7rem 0.95rem;
+      padding: 0.75rem 1rem;
       transition: all 0.2s;
+      cursor: pointer;
     }
 
     .risk-item:has(input:checked) {
       background: #fef2f2;
       border-color: #f87171;
+    }
+
+    .form-check-input {
+      width: 2.6em !important;
+      height: 1.35em !important;
+      cursor: pointer;
     }
 
     .form-check-input:checked {
@@ -155,7 +202,7 @@
       border: none;
       border-radius: 0.85rem;
       font-weight: 600;
-      padding: 0.7rem 1.25rem;
+      padding: 0.75rem 1.25rem;
     }
     .btn-mint:hover {
       background: linear-gradient(135deg, #047857, #059669);
@@ -205,7 +252,7 @@
         width: 100%;
         border-collapse: collapse;
         margin-bottom: 8px;
-        font-size: 12.5pt;
+        font-size: 12pt;
       }
       .print-table th, .print-table td {
         border: 1px solid #333;
@@ -264,7 +311,7 @@
     </div>
 
     <form id="idhForm" oninput="calculateRisk()">
-      <!-- Section 1: ปัจจัยพื้นฐานและโรคร่วม -->
+      <!-- Section 1: ข้อมูลเคสและปัจจัยพื้นฐาน -->
       <div class="glass-card p-3 p-md-4 mb-3">
         <div class="mb-3">
           <span class="section-badge"><i class="bi bi-clipboard2-pulse"></i> 1. ข้อมูลเคสและปัจจัยพื้นฐาน</span>
@@ -273,15 +320,15 @@
         <div class="row g-2 mb-3">
           <div class="col-6 col-md-4">
             <label class="form-label small fw-semibold mb-1">วันที่ประเมิน</label>
-            <input type="date" id="assessDate" class="form-control form-control-sm rounded-3">
+            <input type="date" id="assessDate" class="form-control rounded-3">
           </div>
           <div class="col-6 col-md-4">
             <label class="form-label small fw-semibold mb-1">เตียง / หอผู้ป่วย</label>
-            <input type="text" id="bedCode" class="form-control form-control-sm rounded-3">
+            <input type="text" id="bedCode" class="form-control rounded-3">
           </div>
           <div class="col-12 col-md-4">
             <label class="form-label small fw-semibold mb-1">อายุ (ปี)</label>
-            <select id="ageGroup" class="form-select form-select-sm rounded-3">
+            <select id="ageGroup" class="form-select rounded-3">
               <option value="0">&lt; 65 ปี</option>
               <option value="1">65 - 74 ปี (+1)</option>
               <option value="2">&ge; 75 ปี (+2)</option>
@@ -294,28 +341,28 @@
           <label class="form-label small fw-semibold mb-2 d-block">โรคร่วม (เลือกได้หลายรายการ)</label>
           <div class="comorbid-grid">
             <div>
-              <input type="checkbox" class="comorbid-check" id="cm_dm" value="DM" data-score="1">
-              <label class="comorbid-label" for="cm_dm"><i class="bi bi-check2-circle"></i> DM (+1)</label>
+              <input type="checkbox" class="pill-check comorbid-check" id="cm_dm" value="DM" data-score="1">
+              <label class="pill-label" for="cm_dm"><i class="bi bi-check2-circle"></i> DM (+1)</label>
             </div>
             <div>
-              <input type="checkbox" class="comorbid-check" id="cm_ht" value="HT" data-score="0">
-              <label class="comorbid-label" for="cm_ht"><i class="bi bi-check2-circle"></i> HT</label>
+              <input type="checkbox" class="pill-check comorbid-check" id="cm_ht" value="HT" data-score="0">
+              <label class="pill-label" for="cm_ht"><i class="bi bi-check2-circle"></i> HT</label>
             </div>
             <div>
-              <input type="checkbox" class="comorbid-check" id="cm_cad" value="CAD / IHD" data-score="2">
-              <label class="comorbid-label" for="cm_cad"><i class="bi bi-check2-circle"></i> CAD/IHD (+2)</label>
+              <input type="checkbox" class="pill-check comorbid-check" id="cm_cad" value="CAD / IHD" data-score="2">
+              <label class="pill-label" for="cm_cad"><i class="bi bi-check2-circle"></i> CAD/IHD (+2)</label>
             </div>
             <div>
-              <input type="checkbox" class="comorbid-check" id="cm_chf" value="CHF / Low EF" data-score="2">
-              <label class="comorbid-label" for="cm_chf"><i class="bi bi-check2-circle"></i> CHF (+2)</label>
+              <input type="checkbox" class="pill-check comorbid-check" id="cm_chf" value="CHF / Low EF" data-score="2">
+              <label class="pill-label" for="cm_chf"><i class="bi bi-check2-circle"></i> CHF (+2)</label>
             </div>
             <div>
-              <input type="checkbox" class="comorbid-check" id="cm_cirr" value="Cirrhosis" data-score="1">
-              <label class="comorbid-label" for="cm_cirr"><i class="bi bi-check2-circle"></i> Cirrhosis (+1)</label>
+              <input type="checkbox" class="pill-check comorbid-check" id="cm_cirr" value="Cirrhosis" data-score="1">
+              <label class="pill-label" for="cm_cirr"><i class="bi bi-check2-circle"></i> Cirrhosis (+1)</label>
             </div>
             <div>
-              <input type="checkbox" class="comorbid-check" id="cm_anemia" value="Hb < 8 g/dL" data-score="1">
-              <label class="comorbid-label" for="cm_anemia"><i class="bi bi-check2-circle"></i> Hb &lt; 8 (+1)</label>
+              <input type="checkbox" class="pill-check comorbid-check" id="cm_anemia" value="Hb < 8 g/dL" data-score="1">
+              <label class="pill-label" for="cm_anemia"><i class="bi bi-check2-circle"></i> Hb &lt; 8 (+1)</label>
             </div>
           </div>
         </div>
@@ -323,19 +370,37 @@
         <div class="row g-2">
           <div class="col-12 col-md-6">
             <label class="form-label small fw-semibold mb-1">Serum Albumin (g/dL)</label>
-            <select id="albumin" class="form-select form-select-sm rounded-3">
-              <option value="0">&ge; 3.5 g/dL</option>
-              <option value="1">3.0 - 3.4 g/dL (+1)</option>
-              <option value="2">&lt; 3.0 g/dL (+2)</option>
-            </select>
+            <div class="row g-1">
+              <div class="col-4">
+                <input type="radio" class="pill-check" name="albuminRadio" id="alb0" value="0" checked>
+                <label class="pill-label" for="alb0">&ge; 3.5</label>
+              </div>
+              <div class="col-4">
+                <input type="radio" class="pill-check" name="albuminRadio" id="alb1" value="1">
+                <label class="pill-label" for="alb1">3.0-3.4 (+1)</label>
+              </div>
+              <div class="col-4">
+                <input type="radio" class="pill-check danger-pill" name="albuminRadio" id="alb2" value="2">
+                <label class="pill-label" for="alb2">&lt; 3.0 (+2)</label>
+              </div>
+            </div>
           </div>
           <div class="col-12 col-md-6">
             <label class="form-label small fw-semibold mb-1">Pre-HD SBP (mmHg)</label>
-            <select id="preSbp" class="form-select form-select-sm rounded-3">
-              <option value="0">&ge; 110 mmHg</option>
-              <option value="2">100 - 109 mmHg (+2)</option>
-              <option value="4">&lt; 100 mmHg (+4)</option>
-            </select>
+            <div class="row g-1">
+              <div class="col-4">
+                <input type="radio" class="pill-check" name="sbpRadio" id="sbp0" value="0" checked>
+                <label class="pill-label" for="sbp0">&ge; 110</label>
+              </div>
+              <div class="col-4">
+                <input type="radio" class="pill-check" name="sbpRadio" id="sbp2" value="2">
+                <label class="pill-label" for="sbp2">100-109 (+2)</label>
+              </div>
+              <div class="col-4">
+                <input type="radio" class="pill-check danger-pill" name="sbpRadio" id="sbp4" value="4">
+                <label class="pill-label" for="sbp4">&lt; 100 (+4)</label>
+              </div>
+            </div>
           </div>
         </div>
       </div>
@@ -347,56 +412,106 @@
         </div>
 
         <div class="d-flex flex-column gap-2">
-          <div class="risk-item d-flex align-items-center justify-content-between">
-            <label class="form-check-label fw-medium small mb-0" for="critInotrope">
+          <label class="risk-item d-flex align-items-center justify-content-between mb-0" for="critInotrope">
+            <span class="fw-medium small">
               <i class="bi bi-capsule-pill text-danger me-1"></i> ออนยา Inotrope / Vasopressor (เช่น Levophed, Dopamine)
-            </label>
+            </span>
             <div class="form-check form-switch mb-0">
               <input class="form-check-input" type="checkbox" id="critInotrope" data-critical="true" value="5">
             </div>
-          </div>
+          </label>
 
-          <div class="risk-item d-flex align-items-center justify-content-between">
-            <label class="form-check-label fw-medium small mb-0" for="critSepsis">
+          <label class="risk-item d-flex align-items-center justify-content-between mb-0" for="critSepsis">
+            <span class="fw-medium small">
               <i class="bi bi-virus text-danger me-1"></i> ติดเชื้อรุนแรง / สงสัย Septic Shock (qSOFA &ge; 2)
-            </label>
+            </span>
             <div class="form-check form-switch mb-0">
               <input class="form-check-input" type="checkbox" id="critSepsis" data-critical="true" value="5">
             </div>
-          </div>
+          </label>
 
-          <div class="risk-item d-flex align-items-center justify-content-between">
-            <label class="form-check-label fw-medium small mb-0" for="critAntihyp">
+          <label class="risk-item d-flex align-items-center justify-content-between mb-0" for="critAntihyp">
+            <span class="fw-medium small">
               <i class="bi bi-exclamation-triangle text-warning me-1"></i> รับประทานยาลดความดันโลหิตก่อนมาฟอกเลือด
-            </label>
+            </span>
             <div class="form-check form-switch mb-0">
               <input class="form-check-input" type="checkbox" id="critAntihyp" value="2">
             </div>
-          </div>
+          </label>
         </div>
       </div>
 
-      <!-- Section 3: แผนการดึงน้ำ (UF) และประวัติ IDH (ไม่มีข้อความอธิบายย่อยด้านล่าง) -->
+      <!-- Section 3: แผนการดึงน้ำ (UF) และประวัติ IDH (แบบเดิมครบถ้วน + ปุ่มกดใหญ่จิ้มง่าย) -->
       <div class="glass-card p-3 p-md-4 mb-3">
         <div class="mb-3">
           <span class="section-badge"><i class="bi bi-droplet-half"></i> 3. แผนการดึงน้ำ (UF) และประวัติ IDH</span>
         </div>
 
-        <div class="row g-2">
-          <div class="col-12 col-md-6">
-            <label class="form-label small fw-semibold mb-1">เป้าหมายการดึงน้ำ (% ของน้ำหนักตัวแห้ง)</label>
-            <select id="ufRate" class="form-select form-select-sm rounded-3">
-              <option value="0">&lt; 3% ของน้ำหนักตัว</option>
-              <option value="1">3% - 4% ของน้ำหนักตัว (+1)</option>
-              <option value="2">&gt; 4% ของน้ำหนักตัว (+2)</option>
-            </select>
+        <div class="row g-2 mb-3">
+          <div class="col-4">
+            <label class="form-label small fw-semibold mb-1">น้ำหนักตัวแห้ง (Dry Weight)</label>
+            <div class="input-group">
+              <input type="number" step="0.1" min="1" id="dryWeight" class="form-control fw-semibold text-center rounded-start-3" value="55">
+              <span class="input-group-text bg-white small rounded-end-3">kg</span>
+            </div>
           </div>
-          <div class="col-12 col-md-6">
-            <label class="form-label small fw-semibold mb-1">ประวัติการเกิด IDH ในครั้งก่อน</label>
-            <select id="prevIdh" class="form-select form-select-sm rounded-3">
-              <option value="0">ไม่มีประวัติเกิด IDH</option>
-              <option value="2">มีประวัติเกิด IDH (+2)</option>
-            </select>
+          <div class="col-4">
+            <label class="form-label small fw-semibold mb-1">เป้าหมายดึงน้ำ (UF Goal)</label>
+            <div class="input-group">
+              <input type="number" step="50" min="0" id="ufGoal" class="form-control fw-semibold text-center rounded-start-3" value="3500">
+              <span class="input-group-text bg-white small rounded-end-3">mL</span>
+            </div>
+          </div>
+          <div class="col-4">
+            <label class="form-label small fw-semibold mb-1">เวลาฟอกเลือด (Time)</label>
+            <div class="input-group">
+              <input type="number" step="0.5" min="0.5" id="hdTime" class="form-control fw-semibold text-center rounded-start-3" value="4">
+              <span class="input-group-text bg-white small rounded-end-3">ชม.</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Auto-calculated UFR Boxes -->
+        <div class="row g-2 mb-3">
+          <div class="col-12 col-sm-6">
+            <div class="ufr-metric-card safe d-flex align-items-center justify-content-between" id="ufrCard">
+              <div>
+                <div class="small fw-semibold opacity-75">อัตราการดึงน้ำ (UFR)</div>
+                <div class="fs-5 fw-bold"><span id="ufrVal">875</span> <small class="fs-6 fw-normal">mL/hr</small></div>
+              </div>
+              <i class="bi bi-speedometer2 fs-3 opacity-75"></i>
+            </div>
+          </div>
+          <div class="col-12 col-sm-6">
+            <div class="ufr-metric-card high d-flex align-items-center justify-content-between" id="ufrKgCard">
+              <div>
+                <div class="small fw-semibold">UFR เทียบน้ำหนักตัว (เกณฑ์ปลอดภัย &le; 10-13)</div>
+                <div class="d-flex align-items-center gap-2">
+                  <span class="fs-5 fw-bold"><span id="ufrKgVal">15.9</span> <small class="fs-6 fw-normal">mL/kg/hr</small></span>
+                  <span id="ufrScoreBadge" class="badge bg-danger rounded-pill">+2 คะแนน</span>
+                </div>
+              </div>
+              <i class="bi bi-exclamation-diamond-fill fs-3 opacity-75"></i>
+            </div>
+          </div>
+        </div>
+
+        <!-- ประวัติการเกิด IDH ในช่วง 2 สัปดาห์ที่ผ่านมา (ปุ่มกดใหญ่จิ้มง่าย) -->
+        <div>
+          <label class="form-label small fw-semibold mb-2 d-block">ประวัติการเกิด IDH ในช่วง 2 สัปดาห์ที่ผ่านมา</label>
+          <div class="row g-2">
+            <div class="col-4">
+              <input type="radio" class="pill-check" name="prevIdhRadio" id="idhNone" value="0" checked>
+              <label class="pill-label" for="idhNone">ไม่มี (0 ครั้ง)</label>
+            </div>
+            <div class="col-4">
+              <input type="radio" class="pill-check" name="prevIdhRadio" id="idhOnce" value="2">
+              <label class="pill-label" for="idhOnce">1-2 ครั้ง (+2)</label>
+            </div>
+            <div class="col-4">
+              <input type="radio" class="pill-check danger-pill" name="prevIdhRadio" id="idhFreq" value="3">
+              <label class="pill-label" for="idhFreq">&ge; 3 ครั้ง / บ่อย (+3)</label>
+            </div>
           </div>
         </div>
       </div>
@@ -458,17 +573,22 @@
         </td>
       </tr>
       <tr>
-        <td><strong>Albumin:</strong> <span id="p_alb">....................</span></td>
-        <td><strong>เป้าหมายดึงน้ำ (UF):</strong> <span id="p_uf">....................</span></td>
-        <td><strong>Pre-HD SBP:</strong> <span id="p_sbp">....................</span></td>
+        <td><strong>Serum Albumin:</strong> <span id="p_alb">....................</span> g/dL</td>
+        <td><strong>Pre-HD SBP:</strong> <span id="p_sbp">....................</span> mmHg</td>
+        <td><strong>Dry Weight:</strong> <span id="p_dw">................</span> kg</td>
+      </tr>
+      <tr>
+        <td><strong>UF Goal:</strong> <span id="p_ufgoal">....................</span> mL</td>
+        <td><strong>เวลาฟอก / UFR:</strong> <span id="p_ufr">....................................</span></td>
+        <td><strong>UFR/kg/hr:</strong> <span id="p_ufrkg">....................</span></td>
       </tr>
     </table>
 
     <table class="print-table">
       <thead>
         <tr>
-          <th style="width: 75%;">ปัจจัยเสี่ยงวิกฤตและประวัติสำคัญ</th>
-          <th style="width: 25%; text-align: center;">ผลการประเมิน</th>
+          <th style="width: 72%;">ปัจจัยเสี่ยงวิกฤตและประวัติสำคัญ</th>
+          <th style="width: 28%; text-align: center;">ผลการประเมิน</th>
         </tr>
       </thead>
       <tbody>
@@ -485,7 +605,7 @@
           <td style="text-align: center;" id="p_antihyp"></td>
         </tr>
         <tr>
-          <td>4. ประวัติเคยเกิดภาวะ IDH ในการฟอกเลือดครั้งก่อน</td>
+          <td>4. ประวัติการเกิด IDH ในช่วง 2 สัปดาห์ที่ผ่านมา</td>
           <td style="text-align: center;" id="p_previdh"></td>
         </tr>
       </tbody>
@@ -509,7 +629,7 @@
       <strong>เอกสารอ้างอิงทางวิชาการ:</strong> แนวทางเวชปฏิบัติสำหรับการฟอกเลือดด้วยเครื่องไตเทียมและการล้างไตทางช่องท้อง พ.ศ. 2565 (และฉบับปรับปรุง) สมาคมโรคไตแห่งประเทศไทย (The Nephrology Society of Thailand) หมวดการป้องกันและจัดการภาวะความดันโลหิตตกขณะฟอกเลือด (Intradialytic Hypotension)
     </div>
 
-    <div style="margin-top: 18px; text-align: right; font-size: 12.5pt;">
+    <div style="margin-top: 16px; text-align: right; font-size: 12.5pt;">
       ลงชื่อ ...................................................... ผู้ประเมิน<br>
       (......................................................)<br>
       พยาบาลวิชาชีพหน่วยไตเทียม
@@ -556,20 +676,74 @@
       ]
     };
 
+    function calculateUFR() {
+      const dw = parseFloat(document.getElementById('dryWeight').value) || 0;
+      const goal = parseFloat(document.getElementById('ufGoal').value) || 0;
+      const time = parseFloat(document.getElementById('hdTime').value) || 0;
+
+      let ufr = 0;
+      let ufrKg = 0;
+      let ufrScore = 0;
+
+      if (time > 0) {
+        ufr = Math.round(goal / time);
+        if (dw > 0) {
+          ufrKg = parseFloat((ufr / dw).toFixed(1));
+        }
+      }
+
+      document.getElementById('ufrVal').textContent = ufr;
+      document.getElementById('ufrKgVal').textContent = ufrKg.toFixed(1);
+
+      const ufrKgCard = document.getElementById('ufrKgCard');
+      const ufrScoreBadge = document.getElementById('ufrScoreBadge');
+
+      ufrKgCard.classList.remove('safe', 'warn', 'high');
+
+      if (ufrKg > 13) {
+        ufrScore = 2;
+        ufrKgCard.classList.add('high');
+        ufrScoreBadge.className = 'badge bg-danger rounded-pill';
+        ufrScoreBadge.textContent = '+2 คะแนน (เกินเกณฑ์)';
+      } else if (ufrKg > 10) {
+        ufrScore = 1;
+        ufrKgCard.classList.add('warn');
+        ufrScoreBadge.className = 'badge bg-warning text-dark rounded-pill';
+        ufrScoreBadge.textContent = '+1 คะแนน (เฝ้าระวัง)';
+      } else {
+        ufrScore = 0;
+        ufrKgCard.classList.add('safe');
+        ufrScoreBadge.className = 'badge bg-success rounded-pill';
+        ufrScoreBadge.textContent = 'ปกติ (0 คะแนน)';
+      }
+
+      return { dw, goal, time, ufr, ufrKg: ufrKg.toFixed(1), ufrScore };
+    }
+
     function calculateRisk() {
       let score = 0;
       let isCritical = false;
 
+      // Age
       score += parseInt(document.getElementById('ageGroup').value || 0);
-      score += parseInt(document.getElementById('albumin').value || 0);
-      score += parseInt(document.getElementById('ufRate').value || 0);
-      score += parseInt(document.getElementById('preSbp').value || 0);
-      score += parseInt(document.getElementById('prevIdh').value || 0);
 
+      // Radio pills: Albumin, Pre-HD SBP, Prev IDH
+      const albVal = document.querySelector('input[name="albuminRadio"]:checked')?.value || 0;
+      const sbpVal = document.querySelector('input[name="sbpRadio"]:checked')?.value || 0;
+      const prevIdhVal = document.querySelector('input[name="prevIdhRadio"]:checked')?.value || 0;
+
+      score += parseInt(albVal) + parseInt(sbpVal) + parseInt(prevIdhVal);
+
+      // Multi-select Comorbidities
       document.querySelectorAll('.comorbid-check:checked').forEach(cb => {
         score += parseInt(cb.dataset.score || 0);
       });
 
+      // UFR Calculation Score
+      const ufrData = calculateUFR();
+      score += ufrData.ufrScore;
+
+      // Critical Switches
       if (document.getElementById('critInotrope').checked) {
         score += 5;
         isCritical = true;
@@ -606,12 +780,15 @@
       }
 
       list.innerHTML = guidelinesData[level].map(item => `<li class="mb-1">${item}</li>`).join('');
-      return { score, title: title.textContent, level };
+      return { score, title: title.textContent, level, ufrData };
     }
 
     function resetForm() {
       document.getElementById('idhForm').reset();
       document.getElementById('assessDate').valueAsDate = new Date();
+      document.getElementById('dryWeight').value = 55;
+      document.getElementById('ufGoal').value = 3500;
+      document.getElementById('hdTime').value = 4;
       calculateRisk();
     }
 
@@ -624,9 +801,16 @@
       document.getElementById('p_date').textContent = dateVal ? new Date(dateVal).toLocaleDateString('th-TH') : '....................................';
       document.getElementById('p_bed').textContent = bedVal || '.............................';
       document.getElementById('p_age').textContent = document.getElementById('ageGroup').selectedOptions[0].text.replace(/\s*\(\+\d\)/, '');
-      document.getElementById('p_alb').textContent = document.getElementById('albumin').selectedOptions[0].text.replace(/\s*\(\+\d\)/, '');
-      document.getElementById('p_uf').textContent = document.getElementById('ufRate').selectedOptions[0].text.replace(/\s*\(\+\d\)/, '');
-      document.getElementById('p_sbp').textContent = document.getElementById('preSbp').selectedOptions[0].text.replace(/\s*\(\+\d\)/, '');
+
+      const albLabel = document.querySelector('input[name="albuminRadio"]:checked + label')?.textContent.replace(/\s*\(\+\d\)/, '') || '-';
+      const sbpLabel = document.querySelector('input[name="sbpRadio"]:checked + label')?.textContent.replace(/\s*\(\+\d\)/, '') || '-';
+
+      document.getElementById('p_alb').textContent = albLabel;
+      document.getElementById('p_sbp').textContent = sbpLabel;
+      document.getElementById('p_dw').textContent = res.ufrData.dw || '-';
+      document.getElementById('p_ufgoal').textContent = res.ufrData.goal || '-';
+      document.getElementById('p_ufr').textContent = `${res.ufrData.time} ชม. (${res.ufrData.ufr} mL/hr)`;
+      document.getElementById('p_ufrkg').textContent = `${res.ufrData.ufrKg} mL/kg/hr`;
 
       const allComorbids = ['DM', 'HT', 'CAD/IHD', 'CHF', 'Cirrhosis', 'Hb < 8'];
       const checkedComorbids = Array.from(document.querySelectorAll('.comorbid-check:checked')).map(c => c.id);
@@ -645,7 +829,13 @@
       document.getElementById('p_inotrope').innerHTML = formatYesNo(document.getElementById('critInotrope').checked);
       document.getElementById('p_sepsis').innerHTML = formatYesNo(document.getElementById('critSepsis').checked);
       document.getElementById('p_antihyp').innerHTML = formatYesNo(document.getElementById('critAntihyp').checked);
-      document.getElementById('p_previdh').innerHTML = formatYesNo(document.getElementById('prevIdh').value !== '0');
+
+      const idhSelectedId = document.querySelector('input[name="prevIdhRadio"]:checked')?.id;
+      document.getElementById('p_previdh').innerHTML = `
+        <span class="checkbox-box">${idhSelectedId === 'idhNone' ? '✓' : '&nbsp;'}</span> ไม่มี &nbsp;
+        <span class="checkbox-box">${idhSelectedId === 'idhOnce' ? '✓' : '&nbsp;'}</span> 1-2 ครั้ง &nbsp;
+        <span class="checkbox-box">${idhSelectedId === 'idhFreq' ? '✓' : '&nbsp;'}</span> &ge; 3 ครั้ง
+      `;
 
       document.getElementById('p_result_summary').textContent = `${res.title} (${res.score} คะแนน)`;
       document.getElementById('p_guidelines').innerHTML = guidelinesData[res.level].map(g => `<div>- ${g}</div>`).join('');
@@ -658,9 +848,12 @@
       document.getElementById('p_date').textContent = '........ / ........ / 25......';
       document.getElementById('p_bed').textContent = '.............................';
       document.getElementById('p_age').textContent = '............';
-      document.getElementById('p_alb').textContent = '................ g/dL';
-      document.getElementById('p_uf').textContent = '................ %';
-      document.getElementById('p_sbp').textContent = '......... / ......... mmHg';
+      document.getElementById('p_alb').textContent = '................';
+      document.getElementById('p_sbp').textContent = '....... / .......';
+      document.getElementById('p_dw').textContent = '............';
+      document.getElementById('p_ufgoal').textContent = '................';
+      document.getElementById('p_ufr').textContent = '...... ชม. (........ mL/hr)';
+      document.getElementById('p_ufrkg').textContent = '............ mL/kg/hr';
 
       const allComorbids = ['DM', 'HT', 'CAD/IHD', 'CHF', 'Cirrhosis', 'Hb < 8', 'อื่นๆ ........................'];
       document.getElementById('p_comorbid').innerHTML = allComorbids.map(name => 
@@ -671,7 +864,11 @@
       document.getElementById('p_inotrope').innerHTML = blankYesNo;
       document.getElementById('p_sepsis').innerHTML = blankYesNo;
       document.getElementById('p_antihyp').innerHTML = blankYesNo;
-      document.getElementById('p_previdh').innerHTML = blankYesNo;
+      document.getElementById('p_previdh').innerHTML = `
+        <span class="checkbox-box">&nbsp;</span> ไม่มี &nbsp;
+        <span class="checkbox-box">&nbsp;</span> 1-2 ครั้ง &nbsp;
+        <span class="checkbox-box">&nbsp;</span> &ge; 3 ครั้ง
+      `;
 
       document.getElementById('p_result_summary').innerHTML = `
         <span class="checkbox-box">&nbsp;</span> ต่ำ (0-2) &nbsp;&nbsp;
@@ -686,7 +883,7 @@
       window.print();
     }
 
-    // Initialize default state
+    // Initialize default state (55 kg, 3500 mL, 4 hr -> 875 mL/hr, 15.9 mL/kg/hr)
     calculateRisk();
   </script>
 </body>
